@@ -178,21 +178,24 @@ export default function About() {
                   {/* Quick Stats */}
                   <div className="grid grid-cols-2 gap-4 pt-4">
                     {[
-                      { label: 'CGPA', value: developerInfo.education.cgpa },
-                      { label: 'Projects', value: '10+' },
+                      { label: 'CGPA', value: developerInfo.education.cgpa, icon: '📊' },
+                      { label: 'Projects', value: '10+', icon: '🚀' },
                     ].map((stat, index) => (
                       <motion.div
                         key={stat.label}
-                        className="p-4 rounded-xl bg-gradient-to-br from-purple-500/10 to-cyan-500/10 border border-border/50"
-                        whileHover={{ scale: 1.02 }}
+                        className="p-5 rounded-2xl bg-gradient-to-br from-purple-500/20 to-cyan-500/20 border border-purple-500/30 dark:border-purple-500/20 backdrop-blur-sm"
+                        whileHover={{ scale: 1.05, y: -5 }}
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 * index }}
                       >
-                        <p className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="text-2xl">{stat.icon}</span>
+                        </div>
+                        <p className="text-3xl sm:text-4xl font-bold text-purple-600 dark:text-purple-400">
                           {stat.value}
                         </p>
-                        <p className="text-xs sm:text-sm text-muted-foreground">{stat.label}</p>
+                        <p className="text-sm text-muted-foreground font-medium mt-1">{stat.label}</p>
                       </motion.div>
                     ))}
                   </div>
@@ -415,29 +418,52 @@ export default function About() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+          {/* Animated background */}
           <motion.div
-            className="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-transparent to-cyan-500/10"
+            className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-cyan-500/5 to-purple-500/10"
             animate={{ opacity: [0.5, 0.8, 0.5] }}
             transition={{ duration: 5, repeat: Infinity }}
           />
+          <motion.div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-r from-purple-500/20 to-cyan-500/20 rounded-full blur-3xl"
+            animate={{ scale: [1, 1.2, 1], rotate: [0, 180, 360] }}
+            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          />
           
-          <div className="max-w-3xl mx-auto text-center relative">
+          <div className="max-w-4xl mx-auto text-center relative">
             <ScrollReveal>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
-                Want to Work <span className="bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent">Together?</span>
-              </h2>
-              <p className="text-muted-foreground mb-8">
-                I'm always open to discussing new projects and opportunities.
-              </p>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-medium shadow-2xl shadow-purple-500/30"
+              <motion.div
+                className="p-8 sm:p-12 rounded-3xl bg-card/50 backdrop-blur-md border border-border/50"
+                whileHover={{ scale: 1.01 }}
+              >
+                <motion.div
+                  className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center"
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 3, repeat: Infinity }}
                 >
-                  <span>Get In Touch</span>
-                  <ArrowRight className="size-4" />
-                </Link>
+                  <Sparkles className="size-8 text-white" />
+                </motion.div>
+                
+                <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">
+                  Want to Work{' '}
+                  <span className="text-purple-600 dark:text-cyan-400">Together?</span>
+                </h2>
+                <p className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto">
+                  I'm always open to discussing new projects and opportunities. Let's create something amazing!
+                </p>
+                <motion.div 
+                  whileHover={{ scale: 1.05, y: -3 }} 
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-semibold shadow-2xl shadow-purple-500/30 hover:shadow-purple-500/50 transition-shadow"
+                  >
+                    <span>Get In Touch</span>
+                    <ArrowRight className="size-5" />
+                  </Link>
+                </motion.div>
               </motion.div>
             </ScrollReveal>
           </div>
