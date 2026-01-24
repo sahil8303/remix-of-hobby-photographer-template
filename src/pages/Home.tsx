@@ -189,7 +189,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Skills Section with Glass Cards */}
+        {/* Skills Section with Progress Bars */}
         <section className="py-24 md:py-32 px-6 lg:px-8 bg-background relative overflow-hidden">
           {/* Subtle background gradient */}
           <div className="absolute inset-0 bg-gradient-to-b from-purple-500/5 via-transparent to-cyan-500/5" />
@@ -206,21 +206,104 @@ export default function Home() {
               </div>
             </ScrollReveal>
 
+            {/* Skills with Progress Bars */}
+            <div className="grid md:grid-cols-2 gap-12 mb-16">
+              {/* Technical Skills */}
+              <ScrollReveal delay={0.1}>
+                <div className="space-y-6">
+                  <h3 className="text-xl font-medium text-foreground mb-6 flex items-center gap-2">
+                    <Code className="size-5 text-purple-500" />
+                    Technical Skills
+                  </h3>
+                  {[
+                    { skill: 'JavaScript / Node.js', level: 90, color: 'from-yellow-400 to-yellow-600' },
+                    { skill: 'Express.js / REST APIs', level: 85, color: 'from-green-400 to-green-600' },
+                    { skill: 'C++ / DSA', level: 80, color: 'from-blue-400 to-blue-600' },
+                    { skill: 'SQL / PostgreSQL / MongoDB', level: 85, color: 'from-cyan-400 to-cyan-600' },
+                    { skill: 'HTML / CSS', level: 75, color: 'from-orange-400 to-orange-600' },
+                  ].map((item, index) => (
+                    <motion.div
+                      key={item.skill}
+                      className="space-y-2"
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.1 }}
+                    >
+                      <div className="flex justify-between text-sm">
+                        <span className="font-medium text-foreground">{item.skill}</span>
+                        <span className="text-muted-foreground">{item.level}%</span>
+                      </div>
+                      <div className="h-2 bg-muted rounded-full overflow-hidden">
+                        <motion.div
+                          className={`h-full bg-gradient-to-r ${item.color} rounded-full`}
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${item.level}%` }}
+                          transition={{ duration: 1, delay: 0.2 + index * 0.1, ease: "easeOut" }}
+                        />
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </ScrollReveal>
+
+              {/* Tools & Frameworks */}
+              <ScrollReveal delay={0.2}>
+                <div className="space-y-6">
+                  <h3 className="text-xl font-medium text-foreground mb-6 flex items-center gap-2">
+                    <Terminal className="size-5 text-cyan-500" />
+                    Tools & Frameworks
+                  </h3>
+                  {[
+                    { skill: 'Git / GitHub', level: 90, color: 'from-purple-400 to-purple-600' },
+                    { skill: 'GraphQL', level: 70, color: 'from-pink-400 to-pink-600' },
+                    { skill: 'Docker', level: 65, color: 'from-blue-400 to-blue-600' },
+                    { skill: 'Redis', level: 60, color: 'from-red-400 to-red-600' },
+                    { skill: 'JWT Authentication', level: 80, color: 'from-teal-400 to-teal-600' },
+                  ].map((item, index) => (
+                    <motion.div
+                      key={item.skill}
+                      className="space-y-2"
+                      initial={{ opacity: 0, x: 20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.1 }}
+                    >
+                      <div className="flex justify-between text-sm">
+                        <span className="font-medium text-foreground">{item.skill}</span>
+                        <span className="text-muted-foreground">{item.level}%</span>
+                      </div>
+                      <div className="h-2 bg-muted rounded-full overflow-hidden">
+                        <motion.div
+                          className={`h-full bg-gradient-to-r ${item.color} rounded-full`}
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${item.level}%` }}
+                          transition={{ duration: 1, delay: 0.2 + index * 0.1, ease: "easeOut" }}
+                        />
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </ScrollReveal>
+            </div>
+
+            {/* Skill Categories with Icons */}
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
-                { title: 'Languages', skills: developerInfo.skills.languages, gradient: 'from-purple-500/20 to-purple-500/5' },
-                { title: 'Frameworks', skills: developerInfo.skills.frameworks, gradient: 'from-cyan-500/20 to-cyan-500/5' },
-                { title: 'Databases', skills: developerInfo.skills.databases, gradient: 'from-green-500/20 to-green-500/5' },
-                { title: 'Tools', skills: developerInfo.skills.tools, gradient: 'from-orange-500/20 to-orange-500/5' },
+                { title: 'Languages', skills: developerInfo.skills.languages, icon: Code, gradient: 'from-purple-500/20 to-purple-500/5', iconColor: 'text-purple-500' },
+                { title: 'Frameworks', skills: developerInfo.skills.frameworks, icon: Server, gradient: 'from-cyan-500/20 to-cyan-500/5', iconColor: 'text-cyan-500' },
+                { title: 'Databases', skills: developerInfo.skills.databases, icon: Database, gradient: 'from-green-500/20 to-green-500/5', iconColor: 'text-green-500' },
+                { title: 'Soft Skills', skills: developerInfo.skills.softSkills, icon: Terminal, gradient: 'from-orange-500/20 to-orange-500/5', iconColor: 'text-orange-500' },
               ].map((category, index) => (
                 <ScrollReveal key={category.title} delay={0.1 * index}>
                   <motion.div
-                    className={`group p-6 rounded-2xl border border-border/50 bg-gradient-to-br ${category.gradient} backdrop-blur-sm hover:border-primary/30 transition-all duration-300`}
+                    className={`group p-6 rounded-2xl border border-border/50 bg-gradient-to-br ${category.gradient} backdrop-blur-sm hover:border-primary/30 transition-all duration-300 h-full`}
                     whileHover={{ y: -5, scale: 1.02 }}
                   >
-                    <h3 className="text-lg font-medium mb-4 group-hover:text-primary transition-colors">
-                      {category.title}
-                    </h3>
+                    <div className="flex items-center gap-3 mb-4">
+                      <category.icon className={`size-5 ${category.iconColor}`} />
+                      <h3 className="text-lg font-medium group-hover:text-primary transition-colors">
+                        {category.title}
+                      </h3>
+                    </div>
                     <div className="flex flex-wrap gap-2">
                       {category.skills.map((skill, skillIndex) => (
                         <motion.div
