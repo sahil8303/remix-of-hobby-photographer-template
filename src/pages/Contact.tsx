@@ -256,42 +256,6 @@ export default function Contact() {
           </div>
         </section>
 
-        {/* Map/Location Visual */}
-        <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-          <motion.div
-            className="absolute inset-0 bg-gradient-to-t from-purple-500/5 via-transparent to-cyan-500/5"
-          />
-          
-          <div className="max-w-4xl mx-auto text-center relative">
-            <ScrollReveal>
-              <motion.div
-                className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-purple-500/10 via-transparent to-cyan-500/10 border border-border/50"
-                whileHover={{ scale: 1.01 }}
-              >
-                <motion.div
-                  className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center"
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                >
-                  <MapPin className="size-10 text-white" />
-                </motion.div>
-                
-                <h2 className="text-2xl sm:text-3xl font-bold mb-2">
-                  Based in{' '}
-                  <span className="bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent">
-                    {developerInfo.location.split(',')[0]}
-                  </span>
-                </h2>
-                <p className="text-muted-foreground text-lg">
-                  {developerInfo.location}
-                </p>
-                <p className="text-sm text-muted-foreground/70 mt-2">
-                  Available for remote work worldwide
-                </p>
-              </motion.div>
-            </ScrollReveal>
-          </div>
-        </section>
       </div>
     </>
   );
