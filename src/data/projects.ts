@@ -11,7 +11,7 @@ export const projects: Project[] = [
     description: 'A full-stack web application that seamlessly integrates responsive front-end interfaces, server-side logic, and database connectivity, supporting active users with 30+ property listings.',
     techStack: ['Node.js', 'Express.js', 'MongoDB', 'REST API', 'Git'],
     liveUrl: '#',
-    githubUrl: '#',
+    githubUrl: 'https://github.com/sahil8303',
     location: 'Personal Project',
     images: [
       {
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     description: 'A centralized inventory tracking system for 500+ club members, automating approval workflows via SMTP emails to reduce asset loss by 40%. Features rigorous feature engineering and hyperparameter tuning processes.',
     techStack: ['Node.js', 'Express.js', 'Vanilla JS', 'SQLite', 'SMTP'],
     liveUrl: '#',
-    githubUrl: '#',
+    githubUrl: 'https://github.com/sahil8303',
     location: 'VIT Vellore',
     images: [
       {
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     description: 'A scalable API gateway with rate limiting, JWT authentication, and request logging. Handles 10,000+ requests per minute with Redis caching and load balancing across multiple microservices.',
     techStack: ['Node.js', 'Express.js', 'Redis', 'JWT', 'PostgreSQL', 'Docker'],
     liveUrl: '#',
-    githubUrl: '#',
+    githubUrl: 'https://github.com/sahil8303',
     location: 'Personal Project',
     images: [
       {
