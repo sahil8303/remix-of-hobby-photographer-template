@@ -439,47 +439,69 @@ export default function Home() {
         </section>
 
         {/* Call to Action Section */}
-        <section className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 relative overflow-hidden">
+        <section className="py-20 sm:py-28 md:py-36 px-4 sm:px-6 relative overflow-hidden">
+          {/* Animated background */}
           <motion.div
-            className="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-transparent to-cyan-500/10"
+            className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-cyan-500/5 to-purple-500/10"
             animate={{ opacity: [0.5, 0.8, 0.5] }}
             transition={{ duration: 5, repeat: Infinity }}
+          />
+          <motion.div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-purple-500/20 to-cyan-500/20 rounded-full blur-3xl"
+            animate={{ scale: [1, 1.2, 1], rotate: [0, 180, 360] }}
+            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
           />
           
           <div className="max-w-4xl mx-auto text-center relative">
             <ScrollReveal>
-              <motion.h2 
-                className="text-2xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6 px-2"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-              >
-                Let's Build Something{' '}
-                <span className="bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent">
-                  Amazing
-                </span>
-              </motion.h2>
-              <motion.p 
-                className="text-sm sm:text-base md:text-lg text-muted-foreground mb-8 sm:mb-10 max-w-2xl mx-auto px-2"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ delay: 0.2 }}
-              >
-                I'm currently open to new opportunities and exciting projects. 
-                Let's connect and discuss how we can work together!
-              </motion.p>
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
+                className="p-8 sm:p-12 md:p-16 rounded-3xl bg-card/50 backdrop-blur-md border border-border/50"
+                whileHover={{ scale: 1.01 }}
               >
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-2 px-6 sm:px-10 py-3 sm:py-4 rounded-full bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-medium text-sm sm:text-lg shadow-2xl shadow-purple-500/30 hover:shadow-purple-500/50 transition-all duration-300"
+                <motion.div
+                  className="w-20 h-20 mx-auto mb-8 rounded-2xl bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center"
+                  animate={{ y: [0, -10, 0], rotate: [0, 5, -5, 0] }}
+                  transition={{ duration: 4, repeat: Infinity }}
+                >
+                  <Sparkles className="size-10 text-white" />
+                </motion.div>
+                
+                <motion.h2 
+                  className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                >
+                  Let's Build Something{' '}
+                  <span className="text-purple-600 dark:text-cyan-400">Amazing</span>
+                </motion.h2>
+                
+                <motion.p 
+                  className="text-sm sm:text-base md:text-lg text-muted-foreground mb-8 sm:mb-10 max-w-2xl mx-auto"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  transition={{ delay: 0.2 }}
+                >
+                  I'm currently open to new opportunities and exciting projects. 
+                  Let's connect and discuss how we can work together!
+                </motion.p>
+                
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                >
+                  <motion.div 
+                    whileHover={{ scale: 1.05, y: -3 }} 
+                    whileTap={{ scale: 0.95 }}
                   >
-                    <span>Get In Touch</span>
-                    <ArrowRight className="size-4 sm:size-5" />
-                  </Link>
+                    <Link
+                      to="/contact"
+                      className="inline-flex items-center gap-2 px-8 sm:px-10 py-4 rounded-full bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-semibold text-base sm:text-lg shadow-2xl shadow-purple-500/30 hover:shadow-purple-500/50 transition-all duration-300"
+                    >
+                      <span>Get In Touch</span>
+                      <ArrowRight className="size-5" />
+                    </Link>
+                  </motion.div>
                 </motion.div>
               </motion.div>
             </ScrollReveal>
