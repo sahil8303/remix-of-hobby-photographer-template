@@ -110,16 +110,16 @@ export default function Home() {
           </div>
 
           {/* Hero Content */}
-          <div className="relative h-full flex flex-col items-center justify-center px-6 z-20">
+          <div className="relative h-full flex flex-col items-center justify-center px-4 sm:px-6 z-20">
             <motion.div
-              className="text-center space-y-8 max-w-4xl"
+              className="text-center space-y-6 sm:space-y-8 max-w-5xl w-full"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: "easeOut" }}
             >
               {/* Animated Badge */}
               <motion.div
-                className="flex justify-center gap-2 mb-4"
+                className="flex justify-center gap-2 mb-2 sm:mb-4"
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.1 }}
@@ -132,48 +132,60 @@ export default function Home() {
                 >
                   <Badge 
                     variant="outline" 
-                    className="text-sm font-light px-5 py-2 border-purple-500/50 bg-purple-500/10 text-purple-600 dark:text-purple-300 backdrop-blur-sm"
+                    className="text-xs sm:text-sm font-light px-3 sm:px-5 py-1.5 sm:py-2 border-purple-500/50 bg-purple-500/10 text-purple-600 dark:text-purple-300 backdrop-blur-sm"
                   >
-                    <Sparkles className="size-3 mr-2" />
+                    <Sparkles className="size-3 mr-1 sm:mr-2" />
                     {developerInfo.tagline}
                   </Badge>
                 </motion.div>
               </motion.div>
 
-              {/* Main Title with typing effect */}
+              {/* Main Title - Single Line with Glow Effect */}
               <motion.h1
-                className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight"
+                className="relative"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.2 }}
               >
-                <motion.span
-                  className="bg-gradient-to-r from-purple-600 via-cyan-500 to-purple-600 dark:from-purple-400 dark:via-cyan-400 dark:to-purple-400 bg-clip-text text-transparent bg-[length:200%_auto]"
+                {/* Glow effect behind text */}
+                <motion.div
+                  className="absolute inset-0 blur-3xl opacity-50"
                   animate={{
-                    backgroundPosition: ['0% center', '200% center'],
+                    background: [
+                      'radial-gradient(circle, rgba(34, 211, 238, 0.4) 0%, transparent 70%)',
+                      'radial-gradient(circle, rgba(168, 85, 247, 0.4) 0%, transparent 70%)',
+                      'radial-gradient(circle, rgba(34, 211, 238, 0.4) 0%, transparent 70%)',
+                    ],
                   }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "linear"
-                  }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                />
+                
+                <motion.span
+                  className="relative block text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight whitespace-nowrap"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
                 >
-                  {developerInfo.name.split(' ')[0]}
-                </motion.span>
-                <br />
-                <motion.span 
-                  className="text-foreground/90 text-4xl md:text-6xl lg:text-7xl font-light"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.5 }}
-                >
-                  {developerInfo.name.split(' ')[1]}
+                  <motion.span
+                    className="bg-gradient-to-r from-cyan-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent bg-[length:200%_auto] drop-shadow-[0_0_30px_rgba(34,211,238,0.5)]"
+                    animate={{
+                      backgroundPosition: ['0% center', '200% center'],
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "linear"
+                    }}
+                  >
+                    Sahil
+                  </motion.span>
+                  <span className="text-foreground ml-2 sm:ml-4 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                    Kawadse
+                  </span>
                 </motion.span>
               </motion.h1>
 
-              {/* Introduction with typewriter effect */}
+              {/* Introduction */}
               <motion.p
-                className="text-lg md:text-xl font-light leading-relaxed text-muted-foreground max-w-2xl mx-auto"
+                className="text-sm sm:text-base md:text-lg lg:text-xl font-light leading-relaxed text-muted-foreground max-w-2xl mx-auto px-2"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.6 }}
@@ -183,7 +195,7 @@ export default function Home() {
 
               {/* CTA Buttons */}
               <motion.div
-                className="flex flex-wrap justify-center gap-4 pt-8"
+                className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4 pt-4 sm:pt-8 px-4"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.8 }}
@@ -194,7 +206,7 @@ export default function Home() {
                 >
                   <Link
                     to="/portfolio"
-                    className="group relative inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-medium overflow-hidden shadow-2xl shadow-purple-500/30"
+                    className="group relative inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-full bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-medium overflow-hidden shadow-2xl shadow-purple-500/30"
                   >
                     <motion.div
                       className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-purple-500"
@@ -202,7 +214,7 @@ export default function Home() {
                       whileHover={{ x: 0 }}
                       transition={{ duration: 0.3 }}
                     />
-                    <span className="relative z-10">View Projects</span>
+                    <span className="relative z-10 text-sm sm:text-base">View Projects</span>
                     <ArrowRight className="size-4 relative z-10 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </motion.div>
@@ -213,7 +225,7 @@ export default function Home() {
                 >
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-border text-foreground font-medium hover:bg-accent hover:border-primary/50 transition-all duration-300 backdrop-blur-sm"
+                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-full border-2 border-border text-foreground font-medium hover:bg-accent hover:border-primary/50 transition-all duration-300 backdrop-blur-sm text-sm sm:text-base"
                   >
                     Get In Touch
                   </Link>
@@ -234,35 +246,35 @@ export default function Home() {
         </section>
 
         {/* Skills Section with Animated Icons */}
-        <section className="py-24 md:py-32 px-6 lg:px-8 bg-background relative overflow-hidden">
+        <section className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-background relative overflow-hidden">
           {/* Animated background elements */}
           <motion.div
-            className="absolute top-20 left-10 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl"
+            className="absolute top-20 left-10 w-48 sm:w-72 h-48 sm:h-72 bg-purple-500/10 rounded-full blur-3xl"
             animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
             transition={{ duration: 5, repeat: Infinity }}
           />
           <motion.div
-            className="absolute bottom-20 right-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl"
+            className="absolute bottom-20 right-10 w-48 sm:w-72 h-48 sm:h-72 bg-cyan-500/10 rounded-full blur-3xl"
             animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.5, 0.3] }}
             transition={{ duration: 7, repeat: Infinity }}
           />
           
           <div className="max-w-6xl mx-auto relative">
             <ScrollReveal>
-              <div className="text-center space-y-6 mb-20">
+              <div className="text-center space-y-4 sm:space-y-6 mb-12 sm:mb-20">
                 <motion.div
                   initial={{ scale: 0 }}
                   whileInView={{ scale: 1 }}
                   transition={{ type: "spring", stiffness: 200, damping: 10 }}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4"
+                  className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-medium mb-2 sm:mb-4"
                 >
-                  <Sparkles className="size-4" />
+                  <Sparkles className="size-3 sm:size-4" />
                   My Tech Stack
                 </motion.div>
-                <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+                <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight">
                   Skills & <span className="bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent">Technologies</span>
                 </h2>
-                <p className="text-lg font-light text-muted-foreground max-w-2xl mx-auto">
+                <p className="text-sm sm:text-base md:text-lg font-light text-muted-foreground max-w-2xl mx-auto px-2">
                   Technologies I work with to build amazing applications
                 </p>
               </div>
@@ -270,7 +282,7 @@ export default function Home() {
 
             {/* Animated Tech Icons Grid */}
             <motion.div 
-              className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6 md:gap-8"
+              className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-6 md:gap-8"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
@@ -286,11 +298,11 @@ export default function Home() {
                     rotate: [0, -5, 5, 0],
                     transition: { duration: 0.3 }
                   }}
-                  className="group relative flex flex-col items-center gap-3 p-6 rounded-2xl bg-card/50 border border-border/50 backdrop-blur-sm hover:border-primary/50 hover:bg-card transition-all duration-300 cursor-pointer"
+                  className="group relative flex flex-col items-center gap-2 sm:gap-3 p-3 sm:p-6 rounded-xl sm:rounded-2xl bg-card/50 border border-border/50 backdrop-blur-sm hover:border-primary/50 hover:bg-card transition-all duration-300 cursor-pointer"
                 >
                   {/* Glow effect on hover */}
                   <motion.div
-                    className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    className="absolute inset-0 rounded-xl sm:rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                     style={{
                       background: `radial-gradient(circle at center, ${tech.color}20 0%, transparent 70%)`,
                     }}
@@ -305,12 +317,12 @@ export default function Home() {
                     <img 
                       src={tech.icon} 
                       alt={tech.name}
-                      className="w-12 h-12 md:w-14 md:h-14 object-contain filter drop-shadow-lg"
+                      className="w-8 h-8 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain filter drop-shadow-lg"
                     />
                   </motion.div>
                   
                   {/* Tech name */}
-                  <span className="relative z-10 text-sm font-medium text-foreground/80 group-hover:text-foreground transition-colors text-center">
+                  <span className="relative z-10 text-xs sm:text-sm font-medium text-foreground/80 group-hover:text-foreground transition-colors text-center">
                     {tech.name}
                   </span>
                 </motion.div>
@@ -347,49 +359,49 @@ export default function Home() {
         </section>
 
         {/* Featured Projects Section */}
-        <section className="py-24 md:py-32 relative overflow-hidden">
+        <section className="py-16 sm:py-24 md:py-32 relative overflow-hidden">
           {/* Animated background decorations */}
           <motion.div 
-            className="absolute top-0 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"
+            className="absolute top-0 left-1/4 w-48 sm:w-96 h-48 sm:h-96 bg-purple-500/10 rounded-full blur-3xl"
             animate={{ x: [0, 50, 0], y: [0, 30, 0] }}
             transition={{ duration: 10, repeat: Infinity }}
           />
           <motion.div 
-            className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"
+            className="absolute bottom-0 right-1/4 w-48 sm:w-96 h-48 sm:h-96 bg-cyan-500/10 rounded-full blur-3xl"
             animate={{ x: [0, -50, 0], y: [0, -30, 0] }}
             transition={{ duration: 12, repeat: Infinity }}
           />
           
           {/* Section Header */}
           <ScrollReveal>
-            <div className="text-center mb-16 space-y-6 px-6 relative">
+            <div className="text-center mb-10 sm:mb-16 space-y-4 sm:space-y-6 px-4 sm:px-6 relative">
               <motion.div
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
                 transition={{ type: "spring", stiffness: 200, damping: 10 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 text-cyan-500 text-sm font-medium mb-4"
+                className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-cyan-500/10 text-cyan-500 text-xs sm:text-sm font-medium mb-2 sm:mb-4"
               >
-                <Sparkles className="size-4" />
+                <Sparkles className="size-3 sm:size-4" />
                 Recent Work
               </motion.div>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight">
                 Featured <span className="bg-gradient-to-r from-cyan-500 to-purple-500 bg-clip-text text-transparent">Projects</span>
               </h2>
-              <p className="text-lg text-muted-foreground font-light max-w-2xl mx-auto">
+              <p className="text-sm sm:text-base md:text-lg text-muted-foreground font-light max-w-2xl mx-auto px-2">
                 A selection of my recent development work
               </p>
             </div>
           </ScrollReveal>
 
           {/* Projects Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 px-6 md:px-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 px-4 sm:px-6 md:px-8 max-w-6xl mx-auto">
             {featuredProjects.map((project, index) => (
               <motion.div
                 key={project.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.15, type: "spring", stiffness: 100 }}
-                whileHover={{ y: -10 }}
+                initial={{ opacity: 0, y: 50, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ delay: index * 0.1, type: "spring", stiffness: 100 }}
+                whileHover={{ y: -8, scale: 1.02 }}
                 className="group"
               >
                 <ProjectCard
@@ -404,21 +416,21 @@ export default function Home() {
 
           {/* View All Link */}
           <ScrollReveal delay={0.4}>
-            <div className="flex justify-center mt-16 px-6">
+            <div className="flex justify-center mt-10 sm:mt-16 px-4 sm:px-6">
               <motion.div 
                 whileHover={{ scale: 1.05, y: -2 }} 
                 whileTap={{ scale: 0.95 }}
               >
                 <Link
                   to="/portfolio"
-                  className="group inline-flex items-center gap-3 text-lg font-medium px-8 py-4 rounded-full bg-gradient-to-r from-purple-500/10 to-cyan-500/10 border border-primary/30 text-foreground hover:border-primary/50 hover:shadow-lg hover:shadow-primary/20 transition-all duration-300"
+                  className="group inline-flex items-center gap-2 sm:gap-3 text-sm sm:text-lg font-medium px-6 sm:px-8 py-3 sm:py-4 rounded-full bg-gradient-to-r from-purple-500/10 to-cyan-500/10 border border-primary/30 text-foreground hover:border-primary/50 hover:shadow-lg hover:shadow-primary/20 transition-all duration-300"
                 >
                   <span>View All Projects</span>
                   <motion.div
                     animate={{ x: [0, 5, 0] }}
                     transition={{ duration: 1.5, repeat: Infinity }}
                   >
-                    <ArrowRight className="size-5" />
+                    <ArrowRight className="size-4 sm:size-5" />
                   </motion.div>
                 </Link>
               </motion.div>
@@ -427,7 +439,7 @@ export default function Home() {
         </section>
 
         {/* Call to Action Section */}
-        <section className="py-24 md:py-32 px-6 relative overflow-hidden">
+        <section className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 relative overflow-hidden">
           <motion.div
             className="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-transparent to-cyan-500/10"
             animate={{ opacity: [0.5, 0.8, 0.5] }}
@@ -437,7 +449,7 @@ export default function Home() {
           <div className="max-w-4xl mx-auto text-center relative">
             <ScrollReveal>
               <motion.h2 
-                className="text-4xl md:text-6xl font-bold mb-6"
+                className="text-2xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6 px-2"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
               >
@@ -447,7 +459,7 @@ export default function Home() {
                 </span>
               </motion.h2>
               <motion.p 
-                className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto"
+                className="text-sm sm:text-base md:text-lg text-muted-foreground mb-8 sm:mb-10 max-w-2xl mx-auto px-2"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ delay: 0.2 }}
@@ -463,10 +475,10 @@ export default function Home() {
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-2 px-10 py-4 rounded-full bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-medium text-lg shadow-2xl shadow-purple-500/30 hover:shadow-purple-500/50 transition-all duration-300"
+                    className="inline-flex items-center gap-2 px-6 sm:px-10 py-3 sm:py-4 rounded-full bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-medium text-sm sm:text-lg shadow-2xl shadow-purple-500/30 hover:shadow-purple-500/50 transition-all duration-300"
                   >
                     <span>Get In Touch</span>
-                    <ArrowRight className="size-5" />
+                    <ArrowRight className="size-4 sm:size-5" />
                   </Link>
                 </motion.div>
               </motion.div>
