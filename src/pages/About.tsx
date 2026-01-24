@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Linkedin, Github, GraduationCap, Briefcase, Award, BookOpen, Sparkles, ArrowRight, MapPin, Mail, Calendar } from 'lucide-react';
+import { Linkedin, Github, GraduationCap, Briefcase, Award, BookOpen, Sparkles, ArrowRight, MapPin, Mail, Calendar, Download } from 'lucide-react';
 import { developerInfo } from '@/data/developer';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { Badge } from '@/components/ui/badge';
@@ -107,8 +107,8 @@ export default function About() {
                     </motion.div>
                   </div>
                   
-                  {/* Social Links */}
-                  <div className="flex items-center gap-3 mt-6 justify-center lg:justify-start">
+                  {/* Social Links & Resume Download */}
+                  <div className="flex flex-wrap items-center gap-3 mt-6 justify-center lg:justify-start">
                     {developerInfo.socialLinks.github && (
                       <motion.a
                         href={developerInfo.socialLinks.github}
@@ -140,6 +140,18 @@ export default function About() {
                       whileTap={{ scale: 0.95 }}
                     >
                       <Mail className="size-5 group-hover:text-primary transition-colors" />
+                    </motion.a>
+                    
+                    {/* Resume Download Button */}
+                    <motion.a
+                      href="/resume/Sahil_Kawadse_Resume.pdf"
+                      download="Sahil_Kawadse_Resume.pdf"
+                      className="inline-flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-purple-500 to-cyan-500 text-white rounded-xl font-medium text-sm hover:opacity-90 transition-opacity"
+                      whileHover={{ y: -3, scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      <Download className="size-4" />
+                      Resume
                     </motion.a>
                   </div>
                 </motion.div>
