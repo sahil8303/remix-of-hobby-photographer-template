@@ -223,8 +223,9 @@ export default function About() {
                   <GraduationCap className="size-4" />
                   Education
                 </motion.div>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">
-                  Academic <span className="bg-gradient-to-r from-green-500 to-emerald-500 bg-clip-text text-transparent">Background</span>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold pb-1">
+                  Academic{' '}
+                  <span className="text-green-500 dark:text-green-400">Background</span>
                 </h2>
               </div>
             </ScrollReveal>
@@ -278,8 +279,9 @@ export default function About() {
                   <Briefcase className="size-4" />
                   Experience
                 </motion.div>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">
-                  Work <span className="bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-text text-transparent">Experience</span>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold pb-1">
+                  Work{' '}
+                  <span className="text-blue-500 dark:text-blue-400">Experience</span>
                 </h2>
               </div>
             </ScrollReveal>

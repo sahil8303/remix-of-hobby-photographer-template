@@ -271,8 +271,9 @@ export default function Home() {
                   <Sparkles className="size-3 sm:size-4" />
                   My Tech Stack
                 </motion.div>
-                <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-                  Skills & <span className="bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent">Technologies</span>
+                <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight pb-1">
+                  Skills &{' '}
+                  <span className="text-purple-500 dark:text-purple-400">Technologies</span>
                 </h2>
                 <p className="text-sm sm:text-base md:text-lg font-light text-muted-foreground max-w-2xl mx-auto px-2">
                   Technologies I work with to build amazing applications
@@ -384,8 +385,9 @@ export default function Home() {
                 <Sparkles className="size-3 sm:size-4" />
                 Recent Work
               </motion.div>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-                Featured <span className="bg-gradient-to-r from-cyan-500 to-purple-500 bg-clip-text text-transparent">Projects</span>
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight pb-1">
+                Featured{' '}
+                <span className="text-cyan-500 dark:text-cyan-400">Projects</span>
               </h2>
               <p className="text-sm sm:text-base md:text-lg text-muted-foreground font-light max-w-2xl mx-auto px-2">
                 A selection of my recent development work
