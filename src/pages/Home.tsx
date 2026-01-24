@@ -6,12 +6,14 @@ import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { ArrowRight, ArrowDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { FloatingCodeIcons } from '@/components/ui/FloatingCodeIcons';
 
 // Technology icons with their brand colors
 const techSkills = [
   { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
+  { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
   { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-  { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg' },
+  { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original-wordmark.svg', invert: true },
   { name: 'C++', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg' },
   { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
   { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
@@ -57,6 +59,9 @@ export default function Home() {
             animate={{ rotate: [0, 360] }}
             transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
           />
+
+          {/* Floating Code Icons */}
+          <FloatingCodeIcons />
 
           {/* Hero Content */}
           <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
@@ -161,7 +166,7 @@ export default function Home() {
 
             {/* Tech Icons - Simple grid */}
             <motion.div 
-              className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-6"
+              className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-10 gap-6"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -180,7 +185,7 @@ export default function Home() {
                   <img 
                     src={tech.icon} 
                     alt={tech.name}
-                    className="w-10 h-10 sm:w-12 sm:h-12 object-contain opacity-80 hover:opacity-100 transition-opacity"
+                    className={`w-10 h-10 sm:w-12 sm:h-12 object-contain opacity-80 hover:opacity-100 transition-opacity ${(tech as any).invert ? 'dark:invert' : ''}`}
                   />
                   <span className="text-xs text-muted-foreground text-center">
                     {tech.name}
