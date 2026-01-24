@@ -113,7 +113,7 @@ export function ProjectCard({
           </motion.div>
 
           {/* Content Overlay */}
-          <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 space-y-2 sm:space-y-3">
+          <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 space-y-2 sm:space-y-3 overflow-hidden">
             {/* Category Badge */}
             {showCategory && (
               <motion.span 
@@ -129,8 +129,8 @@ export function ProjectCard({
               </motion.span>
             )}
             
-            {/* Title with glow */}
-            <h3 className="text-white text-lg sm:text-xl md:text-2xl font-bold tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+            {/* Title - truncated to prevent overflow */}
+            <h3 className="text-white text-lg sm:text-xl md:text-2xl font-bold tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] truncate">
               {project.title}
             </h3>
             
