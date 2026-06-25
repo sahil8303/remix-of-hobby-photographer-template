@@ -8,18 +8,38 @@ import { ArrowRight, ArrowDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FloatingCodeIcons } from '@/components/ui/FloatingCodeIcons';
 
-// Technology icons with their brand colors
+// Technology icons - All technologies from resume
+const D = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons';
 const techSkills = [
-  { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
-  { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
-  { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-  { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original-wordmark.svg', invert: true },
-  { name: 'C++', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg' },
-  { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
-  { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-  { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
-  { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
-  { name: 'GraphQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg' },
+  // Languages
+  { name: 'Java', icon: `${D}/java/java-original.svg` },
+  { name: 'Python', icon: `${D}/python/python-original.svg` },
+  { name: 'C++', icon: `${D}/cplusplus/cplusplus-original.svg` },
+  { name: 'JavaScript', icon: `${D}/javascript/javascript-original.svg` },
+  { name: 'SQL', icon: `${D}/azuresqldatabase/azuresqldatabase-original.svg` },
+  { name: 'HTML', icon: `${D}/html5/html5-original.svg` },
+  { name: 'CSS', icon: `${D}/css3/css3-original.svg` },
+  // Frameworks & Tools
+  { name: 'Node.js', icon: `${D}/nodejs/nodejs-original.svg` },
+  { name: 'Express.js', icon: `${D}/express/express-original-wordmark.svg`, invert: true },
+  { name: 'React.js', icon: `${D}/react/react-original.svg` },
+  { name: 'FastAPI', icon: `${D}/fastapi/fastapi-original.svg` },
+  { name: 'Spring Boot', icon: `${D}/spring/spring-original.svg` },
+  // Databases
+  { name: 'MySQL', icon: `${D}/mysql/mysql-original.svg` },
+  { name: 'MongoDB', icon: `${D}/mongodb/mongodb-original.svg` },
+  { name: 'SQLite', icon: `${D}/sqlite/sqlite-original.svg` },
+  // Cloud & Infrastructure
+  { name: 'AWS', icon: `${D}/amazonwebservices/amazonwebservices-original-wordmark.svg`, invert: true },
+  { name: 'Docker', icon: `${D}/docker/docker-original.svg` },
+  { name: 'Kubernetes', icon: `${D}/kubernetes/kubernetes-plain.svg` },
+  { name: 'Linux', icon: `${D}/linux/linux-original.svg` },
+  { name: 'Bash', icon: `${D}/bash/bash-original.svg`, invert: true },
+  // Dev Tools
+  { name: 'Git', icon: `${D}/git/git-original.svg` },
+  { name: 'GitHub', icon: `${D}/github/github-original.svg`, invert: true },
+  { name: 'Postman', icon: `${D}/postman/postman-original.svg` },
+  { name: 'Jira', icon: `${D}/jira/jira-original.svg` },
 ];
 
 /**
