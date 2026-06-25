@@ -3,64 +3,31 @@ import type { Project } from '@/types';
 export const projects: Project[] = [
   {
     id: '1',
-    title: 'Airbnb Clone',
+    title: 'AssetFlow – Inventory Management System',
     category: 'fullstack',
-    year: '2024',
-    slug: 'airbnb-clone',
-    coverImage: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    description: 'A full-stack web application that seamlessly integrates responsive front-end interfaces, server-side logic, and database connectivity, supporting active users with 30+ property listings.',
-    techStack: ['Node.js', 'Express.js', 'MongoDB', 'REST API', 'Git'],
-    liveUrl: '#',
+    year: '2025',
+    slug: 'assetflow-inventory',
+    coverImage: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+    description: 'A full-stack inventory management system for 500+ users with React.js frontend, Node.js/Express REST APIs, and SQLite backend. Features Role-Based Access Control (RBAC), session authentication, and automated SMTP approval workflows. Deployed to cloud infrastructure.',
+    techStack: ['React.js', 'Node.js', 'Express.js', 'SQLite', 'REST APIs', 'RBAC'],
+    liveUrl: 'https://assetflow-app.onrender.com',
     githubUrl: 'https://github.com/sahil8303',
     location: 'Personal Project',
     images: [
       {
         id: '1-1',
-        src: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-        alt: 'Airbnb Clone Homepage',
-        aspectRatio: 'landscape'
-      },
-      {
-        id: '1-2',
-        src: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-        alt: 'Property Listing Page',
-        aspectRatio: 'landscape'
-      },
-      {
-        id: '1-3',
-        src: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-        alt: 'Booking Interface',
-        aspectRatio: 'landscape'
-      }
-    ]
-  },
-  {
-    id: '2',
-    title: 'AssetFlow Inventory Management',
-    category: 'fullstack',
-    year: '2024',
-    slug: 'assetflow-inventory',
-    coverImage: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    description: 'A centralized inventory tracking system for 500+ club members, automating approval workflows via SMTP emails to reduce asset loss by 40%. Features rigorous feature engineering and hyperparameter tuning processes.',
-    techStack: ['Node.js', 'Express.js', 'Vanilla JS', 'SQLite', 'SMTP'],
-    liveUrl: '#',
-    githubUrl: 'https://github.com/sahil8303',
-    location: 'VIT Vellore',
-    images: [
-      {
-        id: '2-1',
         src: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
         alt: 'Inventory Dashboard',
         aspectRatio: 'landscape'
       },
       {
-        id: '2-2',
+        id: '1-2',
         src: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
         alt: 'Asset Management Interface',
         aspectRatio: 'landscape'
       },
       {
-        id: '2-3',
+        id: '1-3',
         src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
         alt: 'Analytics Dashboard',
         aspectRatio: 'landscape'
@@ -68,34 +35,34 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: '3',
-    title: 'RESTful API Gateway',
+    id: '2',
+    title: 'Game Leaderboard & Player Stats Service',
     category: 'backend',
-    year: '2024',
-    slug: 'api-gateway',
-    coverImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    description: 'A scalable API gateway with rate limiting, JWT authentication, and request logging. Handles 10,000+ requests per minute with Redis caching and load balancing across multiple microservices.',
-    techStack: ['Node.js', 'Express.js', 'Redis', 'JWT', 'PostgreSQL', 'Docker'],
+    year: '2025',
+    slug: 'game-leaderboard',
+    coverImage: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+    description: 'A scalable Java Spring Boot backend service for real-time player leaderboards, stat tracking, and score submission. Architected to handle concurrent player sessions with low-latency REST APIs, optimized MySQL queries for high read throughput, and containerized with Docker.',
+    techStack: ['Java', 'Spring Boot', 'MySQL', 'REST APIs', 'Docker', 'RBAC'],
     liveUrl: '#',
     githubUrl: 'https://github.com/sahil8303',
     location: 'Personal Project',
     images: [
       {
-        id: '3-1',
-        src: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-        alt: 'API Gateway Architecture',
+        id: '2-1',
+        src: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+        alt: 'Game Leaderboard',
         aspectRatio: 'landscape'
       },
       {
-        id: '3-2',
-        src: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-        alt: 'API Documentation',
+        id: '2-2',
+        src: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+        alt: 'Player Stats',
         aspectRatio: 'landscape'
       },
       {
-        id: '3-3',
-        src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-        alt: 'Performance Metrics',
+        id: '2-3',
+        src: 'https://images.unsplash.com/photo-1556438064-2d7646166914?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+        alt: 'Backend Architecture',
         aspectRatio: 'landscape'
       }
     ]
